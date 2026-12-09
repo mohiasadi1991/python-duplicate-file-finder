@@ -8,7 +8,7 @@ def calculate_hash(file_path):
 
   try:
       with file_path.open("rb") as file:
-          for chunk in iter(lambda: file.read(65536), b""):
+          for chunk in iter(lambda: file.read(65536), ""):
               sha256.update(chunk)
 
       return sha256.hexdigest()
